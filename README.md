@@ -1,5 +1,7 @@
 # Ранжирование объявлений в поиске Авито
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ilyaievlev/avito-search-ranking/blob/main/notebooks/04_final.ipynb)
+
 Задача DS Bootcamp: внутри каждой поисковой выдачи (`search_id`) отсортировать объявления так, чтобы выше стояли те, по которым покупатель откроет карточку (`target = 1`) или свяжется с продавцом (`target = 3`).
 
 Метрика — средний NDCG@10 по выдачам, где было хотя бы одно действие.
@@ -36,27 +38,31 @@ src/
   metric.py          NDCG@10
   features.py        признаки
   model.py           обучение CatBoostRanker
+  data.py            скачивание данных с Яндекс Диска
 pack_submission.py   упаковка ответа для Stepik (от организаторов)
 ```
 
 ## Как запустить
 
+### В Colab
+
+Открыть по кнопке «Open in Colab» выше и выполнить Runtime → Run all. Первая ячейка клонирует репозиторий и ставит `catboost`, данные скачиваются с Яндекс Диска автоматически. Готовый ответ появится в `/content/avito-search-ranking/submissions/`.
+
+### Локально
+
 Нужен Python 3.12.
 
 ```bash
+git clone https://github.com/ilyaievlev/avito-search-ranking
+cd avito-search-ranking
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Положить данные в `data/`:
+Запустить `notebooks/04_final.ipynb` целиком (Run All), это около 5 минут на ноутбуке. Если в `data/` нет `train.csv.gz` и `test.csv.gz`, ноутбук скачает их с [Яндекс Диска](https://disk.yandex.ru/d/j5Z5loitHyjUjg) (~250 МБ).
 
-```
-data/train.csv.gz
-data/test.csv.gz
-```
-
-Запустить `notebooks/04_final.ipynb` целиком (Run All), это около 5 минут на ноутбуке. Он:
+Ноутбук:
 
 1. читает данные и строит признаки;
 2. обучает проверочную модель на днях 0–3 и печатает NDCG@10 на последнем дне;
